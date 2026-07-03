@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mishnayos Sukkah Animated Videos — Fundraiser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <img src="sola-logo.jpg" alt="Chabad of S. La Cienega — SOLA" class="sola-logo" />
+      <h1>Mishnayos Sukkah Animated Videos</h1>
+    </div>
+  </header>
+
+  <!-- GOAL TRACKER -->
+  <section class="goal-section">
+    <div class="container">
+      <div class="goal-card">
+        <div class="goal-header">
+          <div>
+            <div class="goal-label">Fundraising Goal</div>
+            <div class="goal-total">$18,000</div>
+          </div>
+          <div class="goal-right">
+            <div class="goal-label">Amount Raised</div>
+            <div class="goal-raised" id="goalRaised">$0</div>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+          <div class="progress-star" id="progressStar" style="left: 0%">⭐</div>
+        </div>
+
+        <div class="goal-stats">
+          <span><strong id="donorCount">0</strong> donors</span>
+          <span class="pct" id="progressPct">0% funded</span>
+          <span><strong id="totalRaised">$0</strong> raised</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="container two-col">
+
+      <!-- DONATION FORM -->
+      <section class="form-section">
+        <h2 class="section-title">Make a Donation</h2>
+
+        <form id="donationForm" novalidate>
+
+          <div class="form-group">
+            <label for="name">Full Name <span class="req">*</span></label>
+            <input type="text" id="name" placeholder="Yosef Goldstein" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input type="email" id="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="phone" placeholder="(555) 123-4567" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Donation Amount ($) <span class="req">*</span></label>
+            <div class="amount-input-wrap">
+              <span class="dollar-sign">$</span>
+              <input type="number" id="amount" placeholder="180" min="1" step="1" required />
+            </div>
+          </div>
+
+          <div class="quick-amounts">
+            <button type="button" class="quick-btn" data-amount="18">$18</button>
+            <button type="button" class="quick-btn" data-amount="36">$36</button>
+            <button type="button" class="quick-btn" data-amount="72">$72</button>
+            <button type="button" class="quick-btn" data-amount="180">$180</button>
+            <button type="button" class="quick-btn" data-amount="360">$360</button>
+            <button type="button" class="quick-btn" data-amount="1000">$1,000</button>
+          </div>
+
+          <!-- Monthly toggle -->
+          <div class="frequency-toggle">
+            <button type="button" class="freq-btn active" id="freqOnce" data-freq="once">One-Time</button>
+            <button type="button" class="freq-btn" id="freqMonthly" data-freq="monthly">Monthly</button>
+          </div>
+          <input type="hidden" id="frequency" value="once" />
+
+          <div class="form-group">
+            <label for="dedication">In Honor / Memory Of <span class="optional">(optional)</span></label>
+            <input type="text" id="dedication" placeholder="e.g. In memory of Moshe ben Avraham" />
+          </div>
+
+          <div class="card-section">
+            <h3 class="card-title">💳 Payment Information</h3>
+
+            <div class="form-group">
+              <label for="cardNumber">Card Number <span class="req">*</span></label>
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required autocomplete="cc-number" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cardExpiry">Expiry Date <span class="req">*</span></label>
+                <input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="7" required autocomplete="cc-exp" />
+              </div>
+              <div class="form-group">
+                <label for="cardCVV">CVV <span class="req">*</span></label>
+                <input type="text" id="cardCVV" placeholder="123" maxlength="4" required autocomplete="cc-csc" />
+              </div>
+            </div>
+
+            <div class="secure-note">🔒 Your payment is secured and encrypted via Authorize.net</div>
+          </div>
+
+          <div id="formError" class="form-error" hidden></div>
+          <div id="formSuccess" class="form-success" hidden></div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span id="submitText">Donate Now</span>
+            <span id="submitSpinner" class="spinner" hidden></span>
+          </button>
+
+        </form>
+      </section>
+
+      <!-- DONOR WALL -->
+      <section class="donor-section">
+        <h2 class="section-title">Donor Wall</h2>
+        <div id="donorWall" class="donor-wall">
+          <div class="donor-loading">Loading donors…</div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Mishnayos Sukkah Animated Videos · Chabad of S. La Cienega. All rights reserved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
